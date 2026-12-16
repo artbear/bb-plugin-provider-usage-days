@@ -14,7 +14,8 @@ The sidebar and settings each show a single meter and the percentage used. An
 arrow below the segmented meter marks the current day, calculated from the reset
 time and the fixed 7- or 30-day window. The arrow is hidden when the reset time
 is missing, invalid, or has passed. The sidebar shows the time until quota reset
-next to the percentage. The meter tooltip and accessible description report used
+next to the percentage. Segmented meters show remaining budget days beside the
+bar. Their tooltips and accessible descriptions report both used and remaining
 budget days. Windows without a day breakdown use a plain bar.
 
 Codex regular resets and optional additional reset credits are shown in Moscow
@@ -23,14 +24,13 @@ when it has no saved selection of its own.
 
 ## Install
 
-Requires BB Plugin SDK 0.6.104 or newer within major version 0.
+Requires BB 0.52.0 or newer and Plugin SDK 0.6.255 or newer in the 0.6 series.
 
 ```sh
 bb plugin install git:https://github.com/kuntashov/bb-plugin-provider-usage-days.git@main
 ```
 
-For this private repository, the BB server needs GitHub access. To build from an
-already authenticated local checkout:
+To build and install from a local checkout:
 
 ```sh
 npm ci
@@ -100,6 +100,8 @@ pay-as-you-go spending are not included.
 On BB 0.52, the bundled ACP provider reports Grok Build usage for each machine
 where the Grok CLI is installed and signed in. The plugin uses its monthly plan
 percentage and reset time. Separate pay-as-you-go spending uses a plain bar.
+When the provider returns no quota windows, check the Grok usage source in BB.
+The plugin displays the windows supplied by that source.
 Legacy ACP Cursor entries are excluded from usage collection. The plugin does
 not access Cursor credentials.
 
