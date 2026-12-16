@@ -380,3 +380,58 @@ it("collapses known account observations per machine, preserves unknown identiti
     await harness.lifecycle.dispose();
   }
 });
+
+it("reads the official Grok Build quota without polling legacy Cursor agents", async () => {
+  const scope = { kind: "host", hostId: "linux", hostName: "Linux" };
+  const resources = ["acp-grok", "acp-cursor", "acp-cursor-custom"].map(
+    (id) => ({ id, providerId: id, label: id, scope }),
+  );
+  const reads: string[] = [];
+  const host = createFakePluginHost({
+    pluginId: "provider-usage-days",
+    sdk: {
+      system: { config: async () => ({ primaryHostId: null }) },
+      hosts: { list: async () => [makeHostResponse({ id: "linux", status: "connected" })] },
+      providers: { list: async () => [
+        { id: "acp-grok", displayName: "Grok Build", logoUrl: "/grok.svg" },
+      ] },
+      plugins: {
+        experimental_discoverRpc: async () => [
+          { pluginId: "provider-acp", displayName: "ACP", method: usageListMethod },
+        ],
+        callRpc: async ({ method, input }) => {
+          if (method === usageListMethod) return { resources };
+          reads.push((input as { resourceId: string }).resourceId);
+          return {
+            observedAt: 123,
+            accountKey: null,
+            usage: {
+              status: "ok",
+              accountEmail: "user@example.org",
+              planLabel: "Ultra",
+              windows: [{
+                id: "0:Monthly usage", kind: "custom", label: "Monthly usage",
+                usedPercent: 5, resetsAt: "2027-01-02T15:10:52Z", cost: null, model: null,
+              }],
+            },
+          };
+        },
+      },
+    },
+  });
+  try {
+    plugin(host.bb);
+    const result = await host.harness.behavior.callRpc("getUsage", {
+      machineIds: null, providerIds: resources.map((r) => r.id), maxAgeMs: 0, force: true,
+    });
+    expect(reads).toEqual(["acp-grok"]);
+    expect(result).toMatchObject({
+      machines: [{ providers: [{
+        providerId: "acp-grok", displayName: "Grok Build", logoUrl: "/grok.svg",
+        usage: { status: "ok", windows: [{ label: "Monthly usage", usedPercent: 5 }] },
+      }] }],
+    });
+  } finally {
+    await host.harness.lifecycle.dispose();
+  }
+});

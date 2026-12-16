@@ -255,7 +255,13 @@ export default function providerUsagePlugin(bb: BbPluginApi): void {
             inventories.set(source.pluginId, {
               pluginId: source.pluginId,
               label: inventory.label ?? null,
-              resources: inventory.resources,
+              // BB 0.52 can still advertise custom Cursor agents without
+              // a usage collector. Only Grok Build reports this quota.
+              resources: inventory.resources.filter(
+                ({ providerId }) =>
+                  source.pluginId !== "provider-acp" ||
+                  !/^acp-cursor(?:-|$)/u.test(providerId),
+              ),
               error: null,
             });
           } catch {

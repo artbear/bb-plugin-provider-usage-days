@@ -14,7 +14,7 @@ installTestPluginRuntime();
 const displayNames: Record<string, string> = {
   codex: "Codex",
   "claude-code": "Claude Code",
-  "acp-cursor": "Cursor",
+  "acp-grok": "Grok Build",
 };
 
 function account(
@@ -38,7 +38,7 @@ function account(
       planLabel: "Ultra",
       windows: [
         {
-          label: providerId === "acp-cursor" ? "Plan usage" : "Weekly limit",
+          label: providerId === "acp-grok" ? "Monthly usage" : "Weekly limit",
           usedPercent: 42,
           resetsAt,
           cost: null,
@@ -197,7 +197,7 @@ describe("UsageSettingsContent", () => {
           account("first"),
           account("second"),
           account("third", "claude-code"),
-          account("fourth", "acp-cursor"),
+          account("fourth", "acp-grok"),
         ]),
       ],
     });
@@ -208,7 +208,7 @@ describe("UsageSettingsContent", () => {
     expect(html.match(/Resets in/g)).toHaveLength(2);
     expect(html.match(/Reset:/g)).toHaveLength(2);
     expect(html.match(/42% used/g)).toHaveLength(4);
-    expect(html).not.toContain("Plan usage");
+    expect(html).toContain("Grok Build");
     expect(html).not.toContain(">4d 1h<");
     expect(html).not.toContain(">17d 9h<");
     expect(html.match(/role="meter"/g)).toHaveLength(4);

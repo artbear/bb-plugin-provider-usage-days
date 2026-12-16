@@ -6,9 +6,9 @@ for the pinned base revision and [LICENSE](LICENSE) for the MIT license.
 
 ## Day meters
 
-Codex weekly windows show 7 rectangular segments; Cursor (`acp-cursor`) shows 30.
+Codex weekly windows show 7 rectangular segments; Grok Build (`acp-grok`) shows 30 for monthly plan usage.
 Each segment represents 1/7 or 1/30 of the total quota. Fractional days fill part of
-one segment: 50% means 3.5 / 7 days for Codex or 15 / 30 days for Cursor. These are
+one segment: 50% means 3.5 / 7 days for Codex or 15 / 30 days for Grok Build. These are
 budget equivalents, independent of calendar days elapsed or billing-month length.
 The sidebar and settings each show a single meter and the percentage used. An
 arrow below the segmented meter marks the current day, calculated from the reset
@@ -96,6 +96,12 @@ OpenCode's host-local source reports OpenCode Go subscription limits when a Go
 Console account or API key is configured on the selected machine. Its five-hour, weekly, and monthly
 windows come from Go's usage API. Other providers used through OpenCode and Zen
 pay-as-you-go spending are not included.
+
+On BB 0.52, the bundled ACP provider reports Grok Build usage for each machine
+where the Grok CLI is installed and signed in. The plugin uses its monthly plan
+percentage and reset time. Separate pay-as-you-go spending uses a plain bar.
+Legacy ACP Cursor entries are excluded from usage collection. The plugin does
+not access Cursor credentials.
 
 On machines with the standard Naparnik Relay profile (`~/.naparnik-relay/connection.json`),
 **1С:Напарник** shows the account's five-hour and weekly budget independently

@@ -1,15 +1,15 @@
 {
   "name": "bb-plugin-provider-usage-days",
-  "version": "0.1.2",
+  "version": "0.1.4",
   "type": "module",
-  "description": "Provider usage with segmented day-equivalent quota meters for Codex and Cursor",
+  "description": "Provider usage with segmented day-equivalent quota meters for Codex and Grok Build",
   "engines": {
     "bb": ">=0.52.0",
     "bbPluginSdk": ">=0.6.255 <0.7"
   },
   "bb": {
     "name": "Provider Usage Days",
-    "description": "Provider usage with segmented day-equivalent quota meters for Codex and Cursor",
+    "description": "Provider usage with segmented day-equivalent quota meters for Codex and Grok Build",
     "branding": {
       "icon": "ChartColumn"
     },

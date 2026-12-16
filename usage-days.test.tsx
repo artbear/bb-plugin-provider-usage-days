@@ -30,7 +30,7 @@ describe("day-equivalent usage", () => {
   it.each([
     ["codex", "Weekly limit", 7, 3.5],
     ["codex", "Weekly · Spark", 7, 3.5],
-    ["acp-cursor", "Tokens this month", 30, 15],
+    ["acp-grok", "Monthly usage", 30, 15],
   ])("converts %s %s consumption to days", (providerId, label, count, days) => {
     const view = renderDays(providerId, label, 50);
     const meter = view.getByRole("meter");
@@ -70,7 +70,7 @@ describe("day-equivalent usage", () => {
 
   it.each([
     ["codex", "Weekly limit", 7],
-    ["acp-cursor", "Tokens this month", 30],
+    ["acp-grok", "Monthly usage", 30],
   ])("marks the first, second and last days for %s", (providerId, label, days) => {
     vi.useFakeTimers();
     vi.setSystemTime(NOW);
@@ -133,6 +133,8 @@ describe("day-equivalent usage", () => {
     ["codex", "Five-hour limit"],
     ["claude-code", "Weekly limit"],
     ["acp-opencode", "Monthly"],
+    ["acp-grok", "On-demand spend"],
+    ["acp-grok", "Weekly limit"],
   ])("keeps a plain meter for %s %s", (providerId, label) => {
     const meter = renderDays(providerId, label, 50).getByRole("meter");
     expect(meter.children).toHaveLength(1);

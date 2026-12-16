@@ -168,8 +168,8 @@ const liveProviders = {
     logoUrl: claudeCodeLogoUrl,
     iconTint: { light: "#D97757", dark: "#D97757" },
   },
-  "acp-cursor": {
-    displayName: "Cursor",
+  "acp-grok": {
+    displayName: "Grok Build",
     logoUrl: cursorLogoUrl,
     iconTint: { light: "#111827", dark: "#F5F5F5" },
   },
@@ -236,10 +236,10 @@ const liveMachines = [
       status: "unauthenticated",
     }),
     liveAccount(
-      "m4-cursor",
-      "acp-cursor",
+      "m4-grok",
+      "acp-grok",
       null,
-      liveUsage("personal@example.com", "Free", [["Plan usage", 5, 413]]),
+      liveUsage("personal@example.com", "Free", [["Monthly usage", 5, 413]]),
     ),
   ]),
   machine("host-m5", "M5", [
@@ -247,7 +247,7 @@ const liveMachines = [
     liveAccount("m5-claude", "claude-code", null, {
       status: "unauthenticated",
     }),
-    liveAccount("m5-cursor", "acp-cursor", null, null),
+    liveAccount("m5-grok", "acp-grok", null, null),
   ]),
   machine(
     "host-intel",

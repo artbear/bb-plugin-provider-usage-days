@@ -12,7 +12,7 @@ plugin, not a GitHub fork of the entire BB monorepo.
 - License: MIT, original copyright retained in `LICENSE`.
 
 Local changes add segmented quota meters for Codex weekly windows (7 days) and
-Cursor (30 days), rename the package/plugin to `provider-usage-days`, and replace
+Grok Build monthly windows (30 days), rename the package/plugin to `provider-usage-days`, and replace
 workspace dependencies with local UI source and public npm packages. The usage
 source protocol `provider-usage.v1.*` remains unchanged.
 
