@@ -14,13 +14,28 @@ The sidebar and settings each show a single meter and the percentage used. An
 arrow below the segmented meter marks the current day, calculated from the reset
 time and the fixed 7- or 30-day window. The arrow is hidden when the reset time
 is missing, invalid, or has passed. The sidebar shows the time until quota reset
-next to the percentage. Segmented meters show remaining budget days beside the
-bar. Their tooltips and accessible descriptions report both used and remaining
+next to the percentage. The meter tooltip and accessible description report used
 budget days. Windows without a day breakdown use a plain bar.
 
 Codex regular resets and optional additional reset credits are shown in Moscow
 time. The sidebar can reuse the bundled Provider Usage display's machine selection
 when it has no saved selection of its own.
+
+### Additional Codex resets
+
+The plugin uses the built-in Codex provider's reset credits whenever supplied.
+Otherwise, after a successful local Codex quota measurement, the visible card
+or settings page loads resets separately. The worker on that machine reads
+`auth.json` from `CODEX_HOME` or `~/.codex`. It matches the ChatGPT workspace
+and member email against the measurement and uses the same unexpired access
+token for a GET to `https://chatgpt.com/backend-api/wham/rate-limit-reset-credits`.
+This internal endpoint can change. Redirects are disabled. The token stays on
+the machine except for that request to ChatGPT. The plugin never refreshes
+credentials or consumes resets.
+
+Shared pools, unsupported logins and unverifiable identities skip the lookup.
+A failed request shows a reset-specific warning while ordinary quota remains
+visible. A confirmed zero is shown as zero.
 
 ## Install
 

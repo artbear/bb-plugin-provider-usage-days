@@ -37,15 +37,11 @@ describe("day-equivalent usage", () => {
     expect(meter.children).toHaveLength(count);
     expect(meter.getAttribute("aria-valuenow")).toBe(String(days));
     expect(meter.getAttribute("aria-valuemax")).toBe(String(count));
-    const remaining = (count - days).toLocaleString(undefined, {
-      maximumFractionDigits: 1,
-    });
-    const remainingLabel = `${remaining} days left`;
+    expect(view.queryByText(/days left/)).toBeNull();
     const budgetUsed = `${days.toLocaleString(undefined)} / ${count} days used`;
-    const budgetLabel = `${budgetUsed} · ${remainingLabel}`;
-    expect(view.getByText(remainingLabel)).toBeTruthy();
-    expect(meter.getAttribute("aria-valuetext")).toBe(budgetLabel);
-    expect(meter.getAttribute("title")).toContain(budgetLabel);
+    expect(meter.getAttribute("aria-valuetext")).toBe(budgetUsed);
+    expect(meter.getAttribute("title")).not.toContain("days left");
+    expect(meter.getAttribute("title")).toContain(budgetUsed);
     const filled = Array.from(meter.children).map((segment) =>
       segment.firstElementChild?.getAttribute("style"),
     );
@@ -66,7 +62,7 @@ describe("day-equivalent usage", () => {
       expect(meter.getAttribute("aria-valuenow")).toBe(
         percent <= 0 ? "0" : "7",
       );
-      expect(view.getByText(`${percent <= 0 ? 7 : 0} days left`)).toBeTruthy();
+      expect(view.queryByText(/days left/)).toBeNull();
       for (const segment of meter.children) {
         expect(segment.firstElementChild?.getAttribute("style")).toBe(
           percent <= 0 ? "width: 0%;" : "width: 100%;",
@@ -121,11 +117,7 @@ describe("day-equivalent usage", () => {
       const view = renderDays("codex", "Weekly limit", 90, resetsAt);
       const meter = view.getByRole("meter");
       expect(meter.querySelector("[data-period-day]")).toBeNull();
-      const used = (6.3).toLocaleString(undefined);
-      const remaining = (0.7).toLocaleString(undefined);
-      expect(meter.getAttribute("aria-valuetext")).toBe(
-        `${used} / 7 days used · ${remaining} days left`,
-      );
+      expect(meter.getAttribute("aria-valuetext")).toBe(`${(6.3).toLocaleString()} / 7 days used`);
     },
   );
 

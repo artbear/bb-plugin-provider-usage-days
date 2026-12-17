@@ -89,57 +89,49 @@ function SegmentedUsageMeter({
   const periodDay = daysUntilReset > 0 ? Math.max(1, days - daysUntilReset + 1) : null;
   const usedDays = usedQuotaDays(window.usedPercent, days);
   const usedLabel = `${usedDays.toLocaleString(undefined, dayFormat)} / ${days} days used`;
-  const remainingDays = Math.max(0, days - usedDays);
-  const remainingLabel = `${remainingDays.toLocaleString(undefined, dayFormat)} days left`;
-  const budgetLabel = `${usedLabel} · ${remainingLabel}`;
-  const label = periodDay === null ? budgetLabel : `${budgetLabel}. Day ${periodDay} of ${days}`;
+  const label = periodDay === null ? usedLabel : `${usedLabel}. Day ${periodDay} of ${days}`;
   const colorClass = usageBarColorClass(window.usedPercent);
 
   return (
-    <span className="flex min-w-0 items-center gap-2">
-      <span
-        role="meter"
-        aria-label={`${usageWindowDisplayLabel(window.label) ?? "Quota"}: usage in days`}
-        aria-valuemin={0}
-        aria-valuemax={days}
-        aria-valuenow={Math.min(days, usedDays)}
-        aria-valuetext={label}
-        title={`${label} · 1 day = ${(100 / days).toLocaleString(undefined, { maximumFractionDigits: 2 })}% of the limit`}
-        className={`grid min-w-0 flex-1 ${periodDay === null ? "" : "pb-1.5"}`}
-        style={{
-          gridTemplateColumns: `repeat(${days}, minmax(0, 1fr))`,
-          columnGap: "1px",
-        }}
-      >
-        {Array.from({ length: days }, (_, index) => (
+    <span
+      role="meter"
+      aria-label={`${usageWindowDisplayLabel(window.label) ?? "Quota"}: usage in days`}
+      aria-valuemin={0}
+      aria-valuemax={days}
+      aria-valuenow={Math.min(days, usedDays)}
+      aria-valuetext={label}
+      title={`${label} · 1 day = ${(100 / days).toLocaleString(undefined, { maximumFractionDigits: 2 })}% of the limit`}
+      className={`grid min-w-0 ${periodDay === null ? "" : "pb-1.5"}`}
+      style={{
+        gridTemplateColumns: `repeat(${days}, minmax(0, 1fr))`,
+        columnGap: "1px",
+      }}
+    >
+      {Array.from({ length: days }, (_, index) => (
+        <span
+          key={index}
+          aria-hidden="true"
+          className="relative h-2 bg-sidebar-border"
+        >
           <span
-            key={index}
-            aria-hidden="true"
-            className="relative h-2 bg-sidebar-border"
-          >
+            className={`block h-full ${colorClass}`}
+            style={{
+              width: `${Math.max(0, Math.min(1, usedDays - index)) * 100}%`,
+            }}
+          />
+          {periodDay === index + 1 ? (
             <span
-              className={`block h-full ${colorClass}`}
-              style={{
-                width: `${Math.max(0, Math.min(1, usedDays - index)) * 100}%`,
-              }}
+              data-period-day={periodDay}
+              className="absolute left-1/2 top-full mt-0.5 size-0 -translate-x-1/2 border-x-[3px] border-b-4 border-solid border-x-transparent border-b-subtle-foreground"
             />
-            {periodDay === index + 1 ? (
-              <span
-                data-period-day={periodDay}
-                className="absolute left-1/2 top-full mt-0.5 size-0 -translate-x-1/2 border-x-[3px] border-b-4 border-solid border-x-transparent border-b-subtle-foreground"
-              />
-            ) : null}
-          </span>
-        ))}
-        {descriptionId === undefined ? null : (
-          <span id={descriptionId} className="sr-only">
-            {label}
-          </span>
-        )}
-      </span>
-      <span aria-hidden="true" className="shrink-0 text-2xs tabular-nums text-subtle-foreground">
-        {remainingLabel}
-      </span>
+          ) : null}
+        </span>
+      ))}
+      {descriptionId === undefined ? null : (
+        <span id={descriptionId} className="sr-only">
+          {label}
+        </span>
+      )}
     </span>
   );
 }
