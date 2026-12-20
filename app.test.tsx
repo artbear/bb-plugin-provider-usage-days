@@ -566,7 +566,20 @@ it.each([
               id: "source:pool",
               displayName: "Review pool",
               status: "connected",
-              providers: state === "empty" ? [] : [account],
+              providers: state === "empty" ? [] : state === "expired" ? [
+                account,
+                {
+                  ...account,
+                  id: "grok",
+                  providerId: "acp-grok",
+                  displayName: "Grok Build",
+                  accountLabel: "Grok Build",
+                  usage: {
+                    status: "ok", accountEmail: null, planLabel: null,
+                    windows: [{ label: "Monthly", usedPercent: 23, resetsAt: null, cost: null }],
+                  },
+                },
+              ] : [account],
               error: state === "source-error" ? "private backend error" : null,
             },
           ],
@@ -588,6 +601,7 @@ it.each([
   await waitFor(() =>
     expect(slot.getByText(expected, { exact: false })).toBeTruthy(),
   );
+  if (state === "expired") expect(slot.getByText("23%")).toBeTruthy();
   if (state === "source-error") {
     expect(slot.getByText("42%")).toBeTruthy();
     expect(slot.queryByText("private backend error")).toBeNull();

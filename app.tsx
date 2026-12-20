@@ -616,7 +616,8 @@ export function ProviderUsageStatusContent({
       id: provider.id,
       accounts: provider.accounts.filter((account) => {
         const status = account.usage?.status;
-        return status !== "unauthenticated" && status !== "expired";
+        return status !== "unauthenticated" &&
+          (status !== "expired" || account.providerId === "codex");
       }),
     }))
     .filter((provider) => provider.accounts.length > 0);
