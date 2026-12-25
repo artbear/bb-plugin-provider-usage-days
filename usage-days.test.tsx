@@ -33,6 +33,7 @@ describe("day-equivalent usage", () => {
     ["acp-grok", "Monthly usage", 30, 15],
     ["acp-grok", "Grok Models", 30, 15],
     ["acp-grok", "Other Models", 30, 15],
+    ["acp-cursor", "Monthly usage", 30, 15],
   ])("converts %s %s consumption to days", (providerId, label, count, days) => {
     const view = renderDays(providerId, label, 50);
     const meter = view.getByRole("meter");

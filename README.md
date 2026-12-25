@@ -6,7 +6,8 @@ for the pinned base revision and [LICENSE](LICENSE) for the MIT license.
 
 ## Day meters
 
-Codex weekly windows show 7 rectangular segments; Grok Build (`acp-grok`) shows 30 for monthly plan usage.
+Codex weekly windows show 7 rectangular segments; Grok Build (`acp-grok`) and
+usage from a configured Cursor source show 30 for monthly plan usage.
 Each segment represents 1/7 or 1/30 of the total quota. Fractional days fill part of
 one segment: 50% means 3.5 / 7 days for Codex or 15 / 30 days for Grok Build. These are
 budget equivalents, independent of calendar days elapsed or billing-month length.
@@ -72,6 +73,13 @@ UI components are vendored locally. Runtime access to BB uses the public
 
 ## Usage sources and display
 
+Set `sharedCursorUsageHosts` to a comma-separated list of machine IDs when
+those machine views use one Cursor account. Put the machine that supplies
+Cursor usage first. Its measurements, refresh status, and sign-in guidance are
+shown in the selected machine views with an explicit usage-source label. Legacy
+Cursor ACP agents are skipped unless the configured source publishes a Cursor
+usage resource.
+
 Shows usage from enabled usage-source plugins in the sidebar. When a location has
 more than one provider, the card opens on an **All** tab that stacks every provider
 tab's accounts, each marked with its provider icon. Accounts that need sign-in
@@ -124,7 +132,8 @@ unofficial. If it fails, BB marks the refresh as failed and retains the last
 successful reading when available.
 
 Other plans keep the ACP usage windows. Separate pay-as-you-go spending uses
-a plain bar. Legacy ACP Cursor agents are excluded from usage collection.
+a plain bar. Legacy ACP Cursor agents are excluded unless
+`sharedCursorUsageHosts` names a machine that publishes Cursor usage.
 
 On machines with the standard Naparnik Relay profile (`~/.naparnik-relay/connection.json`),
 **1С:Напарник** shows the account's five-hour and weekly budget independently
